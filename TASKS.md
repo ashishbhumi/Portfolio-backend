@@ -39,7 +39,7 @@ Order: **Middleware → Guards → Interceptors (before) → Pipes → Controlle
 
 ## Feature 0 · Project setup
 
-### ☐ BE-0.1 · Create the Nest project 🟢
+### ✅ BE-0.1 · Create the Nest project 🟢
 - **Goal:** an empty Nest app that starts.
 - **Files:** `package.json`, `tsconfig.json`, `tsconfig.build.json`, `nest-cli.json`, `src/main.ts`, `src/app.module.ts`
 - **Steps:**
@@ -47,20 +47,21 @@ Order: **Middleware → Guards → Interceptors (before) → Pipes → Controlle
   2. Add scripts: `start:dev`, `build`, `start:prod`, `lint`, `test`, `test:e2e`.
   3. In `tsconfig.json`, turn on `strict`, `emitDecoratorMetadata` and `experimentalDecorators`.
 - **Concept:** `main.ts` creates the app from the root module. Everything else hangs off `AppModule`.
+- **Note:** Nest 12 packages are ESM-only. The app compiles to CommonJS and Node 24 loads them fine. Jest runs with `--experimental-vm-modules`, as in Nest's official starter. TypeScript stays on `^6`, because the Nest CLI and ts-jest don't support 7 yet.
 - **Done when:** `npm run start:dev` prints "Nest application successfully started" on port 4000.
 
-### ☐ BE-0.2 · Lint and format 🟢
-- **Files:** `.eslintrc.cjs`, `.prettierrc`, `.editorconfig`
-- **Steps:** ESLint with `@typescript-eslint`, Prettier (single quotes, trailing commas, width 100).
+### ✅ BE-0.2 · Lint and format 🟢
+- **Files:** `eslint.config.mjs` (flat config), `.prettierrc`, `../.editorconfig`
+- **Steps:** ESLint 10 with type-aware `typescript-eslint` (catches a forgotten `await`), Prettier (single quotes, trailing commas, width 100).
 - **Done when:** `npm run lint` passes.
 
-### ☐ BE-0.3 · Path aliases and folder skeleton 🟢
+### ✅ BE-0.3 · Path aliases and folder skeleton 🟢
 - **Steps:**
   1. Confirm `core/`, `common/` and `modules/` exist (see README).
-  2. Add the alias `@/*` → `src/*` in tsconfig, plus `tsconfig-paths` so it also works at runtime and in Jest.
+  2. Add the alias `@/*` → `src/*` in tsconfig `paths`, and in Jest's `moduleNameMapper`. `nest build` rewrites the alias to relative paths by itself, so `tsconfig-paths` isn't needed.
 - **Done when:** `import { X } from '@/common/...'` compiles and runs.
 
-### ☐ BE-0.4 · `.env.example` 🟢
+### ✅ BE-0.4 · `.env.example` 🟢
 - **Steps:** list every variable from the README "Environment" section with safe sample values. Copy it to `.env`, which stays git-ignored.
 - **Done when:** `.env` is ignored, and `.env.example` is committed.
 
