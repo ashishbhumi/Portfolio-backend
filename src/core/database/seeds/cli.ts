@@ -25,7 +25,7 @@ async function main(): Promise<void> {
   try {
     if (task === 'owner') await seedOwner(app, process.argv.includes('--reset-password'));
     if (task === 'content') await seedContent(app, process.argv.includes('--reset'));
-    if (task === 'demo-leads') await seedDemoLeads(app);
+    if (task === 'demo-leads') await seedDemoLeads(app, process.argv.includes('--reset'));
   } finally {
     await app.close();
   }

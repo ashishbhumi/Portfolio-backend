@@ -31,3 +31,15 @@ export const BUDGET_TIER_MIDPOINT_PAISE: Record<BudgetTier, number> = {
   l: 7_50_000_00,
   unsure: 0,
 };
+
+/** Rough midpoint of each USD band in whole dollars. */
+export const BUDGET_TIER_MIDPOINT_USD: Record<BudgetTier, number> = {
+  xs: 2_500,
+  s: 10_000,
+  m: 22_500,
+  l: 40_000,
+  unsure: 0,
+};
+
+/** Fixed rate for the dashboard's pipeline value (not for invoicing). */
+export const USD_TO_INR = 85;

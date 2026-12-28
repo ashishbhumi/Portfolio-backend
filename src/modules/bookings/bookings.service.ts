@@ -72,6 +72,11 @@ export class BookingsService extends LeadBookingsReader implements OnModuleInit 
     return docs.map((d) => this.toResponse(d));
   }
 
+  /** Calls that are still on: scheduled, starting after `since`. */
+  countScheduledSince(since: Date): Promise<number> {
+    return this.repo.count({ status: 'scheduled', startTime: { $gte: since } });
+  }
+
   /** Idempotent: upsert by Cal.com uid. Returns the booking id, or null for ignored events. */
   async handleWebhook(body: CalWebhookBody): Promise<string | null> {
     const event = body.triggerEvent;
