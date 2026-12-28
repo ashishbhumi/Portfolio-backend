@@ -31,6 +31,7 @@ import { PlansModule } from '@/modules/plans/plans.module';
 import { ProjectsModule } from '@/modules/projects/projects.module';
 import { PostsModule } from '@/modules/posts/posts.module';
 import { LabProjectsModule } from '@/modules/lab-projects/lab-projects.module';
+import { BookingsModule } from '@/modules/bookings/bookings.module';
 
 /**
  * Root module.
@@ -66,6 +67,7 @@ import { LabProjectsModule } from '@/modules/lab-projects/lab-projects.module';
     ProjectsModule,
     PostsModule,
     LabProjectsModule,
+    BookingsModule,
   ],
   providers: [
     // Guards run in this order: rate limit (cheap) → authentication → roles.

@@ -125,6 +125,20 @@ export class LeadsRepository extends BaseRepository<Lead> {
       .exec();
   }
 
+  /** Moves a lead forward only from the given statuses (e.g. a booked call), recording a system entry. */
+  async advanceStatus(id: string, from: readonly LeadStatus[], to: LeadStatus): Promise<boolean> {
+    const res = await this.model
+      .updateOne(
+        { _id: id, status: { $in: from } },
+        {
+          $set: { status: to },
+          $push: { statusHistory: { status: to, at: new Date(), by: null } },
+        },
+      )
+      .exec();
+    return res.modifiedCount === 1;
+  }
+
   async addNote(id: string, note: Omit<Note, '_id'>): Promise<Lean<Lead> | null> {
     return this.model
       .findByIdAndUpdate(

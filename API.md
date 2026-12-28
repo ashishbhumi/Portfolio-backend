@@ -407,12 +407,14 @@ interface Booking { id: string; calBookingId: string; leadId: string | null; lea
 - **Lead matching:**
   1. A `BRF-YYYY-NNNN` reference in the booking's notes, description or responses.
   2. Otherwise, the newest lead with the attendee's email.
-- On create, a lead with status `new` or `contacted` becomes `call_booked`.
+- On create or reschedule, a lead with status `new` or `contacted` becomes `call_booked`. The history entry has `by: null`.
+- On reschedule, the old booking (`payload.rescheduleUid`) gets status `rescheduled` and the new uid is stored as `scheduled`. On cancel, the booking gets `cancelled`.
+- A missing or wrong signature, or an empty `CAL_WEBHOOK_SECRET`, returns 401 `INVALID_SIGNATURE`.
 - Response: `{ "ok": true, "bookingId": "…" | null }`.
 
 ### `GET /admin/bookings?upcoming=true&leadId=&page&limit` · admin · paginated
 
-Returns `Booking[]`. `upcoming=true` means start time in the future and status not cancelled, soonest first. Otherwise the order is newest start first.
+Returns `Booking[]`. `upcoming=true` means start time in the future and status `scheduled`, soonest first. That leaves out cancelled bookings and bookings replaced by a reschedule. Otherwise the order is newest start first.
 
 ---
 
@@ -426,7 +428,7 @@ Returns `Booking[]`. `upcoming=true` means start time in the future and status n
     "newThisWeek": 6,          // leads created in the last 7 days
     "newLastWeek": 4,          // 7–14 days ago
     "hot": 5,                  // open hot leads (status not won/lost)
-    "callsBooked": 3,          // bookings starting in the last 30 days or in the future, not cancelled
+    "callsBooked": 3,          // bookings with status scheduled, starting in the last 30 days or in the future
     "conversionRate": 0.24,    // won / (leads from the last 90 days); a 0–1 number
     "pipelineInr": 182500000   // paise: open leads' budget-tier midpoint (USD leads converted at ₹85)
   },
