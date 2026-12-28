@@ -448,6 +448,22 @@ Returns `Booking[]`. `upcoming=true` means start time in the future and status `
 
 ### `GET /admin/audit-logs?entity=&page&limit` · owner · paginated
 
+- Every successful admin `POST`, `PUT`, `PATCH` or `DELETE` under `/admin/*` is recorded. `entity` is the path segment after `/admin/`, e.g. `leads`.
+- The request body is never stored. Entries expire after 12 months. Newest first.
+
 ```ts
 { id: string; admin: { id: string; name: string } | null; action: 'create' | 'update' | 'delete'; method: string; path: string; entity: string; entityId: string | null; requestId: string; at: string }
 ```
+
+---
+
+## Caching and hardening (Feature 14)
+
+- **Public cache.** Public content GETs are cached in memory for 60 s, keyed by the full URL. Covered: settings/public, projects, services, plans, testimonials, faqs, technologies, ship-logs, posts and lab-projects.
+  - The response header `X-Cache: HIT|MISS` shows which you got.
+  - Any successful admin write clears the whole cache, so edits show up straight away.
+- **Sanitising.** Keys that start with `$` or contain `.` are removed from bodies and queries before validation, so `{"email":{"$gt":""}}` returns 400 `VALIDATION_ERROR`.
+- **Swagger** is at `/docs`:
+  - open in development
+  - in production, only when `SWAGGER_USER` and `SWAGGER_PASSWORD` are set (HTTP basic auth); otherwise off
+

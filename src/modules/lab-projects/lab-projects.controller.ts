@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+import { CachePublic } from '@/common/decorators/cache-public.decorator';
 import { Public } from '@/common/decorators/public.decorator';
 import { ParseObjectIdPipe } from '@/common/pipes/parse-object-id.pipe';
 
@@ -17,6 +18,7 @@ export class LabProjectsController {
   constructor(private readonly service: LabProjectsService) {}
 
   @Public()
+  @CachePublic()
   @Get('lab-projects')
   listPublic(@Query() q: LabProjectQueryDto) {
     return this.service.list(

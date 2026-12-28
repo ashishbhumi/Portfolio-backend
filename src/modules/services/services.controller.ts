@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+import { CachePublic } from '@/common/decorators/cache-public.decorator';
 import { Public } from '@/common/decorators/public.decorator';
 import { ParseObjectIdPipe } from '@/common/pipes/parse-object-id.pipe';
 
@@ -13,6 +14,7 @@ export class ServicesController {
   constructor(private readonly service: ServicesService) {}
 
   @Public()
+  @CachePublic()
   @Get('services')
   listPublic() {
     return this.service.list({ published: true }, SERVICE_SORT);

@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Patch } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+import { CachePublic } from '@/common/decorators/cache-public.decorator';
 import { Public } from '@/common/decorators/public.decorator';
 import { ResponseMessage } from '@/common/decorators/response-message.decorator';
 import { Roles } from '@/common/decorators/roles.decorator';
@@ -14,6 +15,7 @@ export class SettingsController {
   constructor(private readonly settings: SettingsService) {}
 
   @Public()
+  @CachePublic()
   @Get('settings/public')
   getPublic() {
     return this.settings.get();

@@ -8,6 +8,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { LocalStorageProvider, STATIC_PREFIX } from '@/core/storage/local-storage.provider';
 import { STORAGE_PROVIDER, type StorageProvider } from '@/core/storage/storage.types';
 import { requestIdMiddleware } from '@/common/middlewares/request-id.middleware';
+import { SanitizePipe } from '@/common/pipes/sanitize.pipe';
 import { createValidationPipe } from '@/common/pipes/validation.pipe';
 
 /**
@@ -21,6 +22,9 @@ export function setupApp(app: NestExpressApplication): NestExpressApplication {
   const config = app.get(ConfigService);
   const prefix = config.get<string>('app.prefix', 'api');
   const corsOrigins = config.get<string[]>('app.corsOrigins', []);
+
+  // Behind Render/Railway's proxy: trust one hop so req.ip (rate limits, IP hash) is the client.
+  if (config.get<boolean>('app.isProd')) app.set('trust proxy', 1);
 
   // 1. Request id first: every later layer (logs, errors) can read req.id.
   app.use(requestIdMiddleware);
@@ -62,8 +66,8 @@ export function setupApp(app: NestExpressApplication): NestExpressApplication {
   app.setGlobalPrefix(prefix);
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
 
-  // 4. Validation for every body, query and param.
-  app.useGlobalPipes(createValidationPipe());
+  // 4. Strip Mongo-operator keys ($gt, a.b), then validate every body, query and param.
+  app.useGlobalPipes(new SanitizePipe(), createValidationPipe());
 
   app.enableShutdownHooks();
   return app;

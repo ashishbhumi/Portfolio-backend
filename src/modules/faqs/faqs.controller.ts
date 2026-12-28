@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+import { CachePublic } from '@/common/decorators/cache-public.decorator';
 import { Public } from '@/common/decorators/public.decorator';
 import { ParseObjectIdPipe } from '@/common/pipes/parse-object-id.pipe';
 
@@ -13,6 +14,7 @@ export class FaqsController {
   constructor(private readonly service: FaqsService) {}
 
   @Public()
+  @CachePublic()
   @Get('faqs')
   listPublic(@Query() q: FaqQueryDto) {
     return this.service.list({ published: true, ...(q.page && { page: q.page }) }, FAQ_SORT);

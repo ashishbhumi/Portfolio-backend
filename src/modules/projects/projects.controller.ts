@@ -2,6 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestj
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 import { PublishDto, ReorderDto } from '@/common/content/content.dto';
+import { CachePublic } from '@/common/decorators/cache-public.decorator';
 import { Public } from '@/common/decorators/public.decorator';
 import { ResponseMessage } from '@/common/decorators/response-message.decorator';
 import { ParseObjectIdPipe } from '@/common/pipes/parse-object-id.pipe';
@@ -20,12 +21,14 @@ export class ProjectsController {
   constructor(private readonly projects: ProjectsService) {}
 
   @Public()
+  @CachePublic()
   @Get('projects')
   listPublic(@Query() q: PublicProjectsQueryDto) {
     return this.projects.listPublic(q);
   }
 
   @Public()
+  @CachePublic()
   @Get('projects/:slug')
   detail(@Param('slug') slug: string) {
     return this.projects.detailBySlug(slug);

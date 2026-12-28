@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+import { CachePublic } from '@/common/decorators/cache-public.decorator';
 import { Public } from '@/common/decorators/public.decorator';
 import { ParseObjectIdPipe } from '@/common/pipes/parse-object-id.pipe';
 
@@ -13,6 +14,7 @@ export class TechnologiesController {
   constructor(private readonly service: TechnologiesService) {}
 
   @Public()
+  @CachePublic()
   @Get('technologies')
   listPublic(@Query() q: TechnologyQueryDto) {
     return this.service.list(q.featured === undefined ? {} : { featured: q.featured }, TECH_SORT);
