@@ -140,7 +140,7 @@ Request
 ## Deploy (not done automatically)
 
 - **Docker:** `docker build -t portfolio-api . && docker run --env-file .env -p 4000:4000 portfolio-api`. The image is multi-stage, runs as non-root, uses tini, and has a `HEALTHCHECK` on `/api/v1/health`.
-- **Render:** [`render.yaml`](render.yaml) is a Blueprint (Docker runtime, `rootDir: backend`, health check). Copy it to the repo root, or point the Blueprint at `backend/render.yaml`. Set the `sync: false` secrets in the dashboard.
+- **Render:** [`render.yaml`](../render.yaml) at the repo root is a Blueprint (Docker runtime, `rootDir: backend`, health check). Set the `sync: false` secrets in the dashboard.
 - **Database:** MongoDB Atlas in Mumbai (ap-south-1). After the first deploy, run `npm run seed:prod -- owner` and `npm run seed:prod -- content` in the service shell.
 - **CI:** [`.github/workflows/backend.yml`](../.github/workflows/backend.yml) runs on PRs touching `backend/**`: install, lint, format check, typecheck, unit tests, e2e tests, build, then a Docker build (no push).
 - The app is stateless apart from the in-memory cache and rate limits. Move those to Redis before running more than one instance.
