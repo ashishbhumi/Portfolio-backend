@@ -4,6 +4,8 @@ import { ThrottlerModule } from '@nestjs/throttler';
 
 import { AllExceptionsFilter } from '@/common/filters/all-exceptions.filter';
 import { AppThrottlerGuard } from '@/common/guards/app-throttler.guard';
+import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
+import { RolesGuard } from '@/common/guards/roles.guard';
 import { LoggingInterceptor } from '@/common/interceptors/logging.interceptor';
 import { TimeoutInterceptor } from '@/common/interceptors/timeout.interceptor';
 import { TransformResponseInterceptor } from '@/common/interceptors/transform-response.interceptor';
@@ -14,6 +16,7 @@ import { EventsModule } from '@/core/events/events.module';
 import { HealthModule } from '@/core/health/health.module';
 import { LoggerModule } from '@/core/logger/logger.module';
 import { MailModule } from '@/core/mail/mail.module';
+import { AuthModule } from '@/modules/auth/auth.module';
 import { LeadsModule } from '@/modules/leads/leads.module';
 import { NotificationsModule } from '@/modules/notifications/notifications.module';
 
@@ -36,12 +39,15 @@ import { NotificationsModule } from '@/modules/notifications/notifications.modul
     // Default rate limit for every route: 100 requests / minute / IP. Routes tighten it with @Throttle.
     ThrottlerModule.forRoot({ throttlers: [{ name: 'default', ttl: 60_000, limit: 100 }] }),
     // features
+    AuthModule,
     LeadsModule,
     NotificationsModule,
   ],
   providers: [
-    // Guards run in this order: rate limit first (cheap), then auth (Feature 4).
+    // Guards run in this order: rate limit (cheap) → authentication → roles.
     { provide: APP_GUARD, useClass: AppThrottlerGuard },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
     // Interceptors run in this order on the way in (Transform is outermost, so it wraps the final value).
     { provide: APP_INTERCEPTOR, useClass: TransformResponseInterceptor },
     { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },

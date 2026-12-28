@@ -19,7 +19,7 @@ import { appConfig, dbConfig } from '@/core/config';
           const logger = new Logger('Database');
           if (connection.readyState === ConnectionStates.connected) logger.log('Mongo connected');
           connection.on('connected', () => logger.log('Mongo connected'));
-          connection.on('disconnected', () => logger.warn('Mongo disconnected'));
+          connection.on('disconnected', () => logger.log('Mongo disconnected'));
           return connection;
         },
       }),

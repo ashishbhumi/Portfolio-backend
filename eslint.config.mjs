@@ -33,6 +33,9 @@ export default tseslint.config(
     },
   },
 
+  // CLI scripts print progress to the terminal.
+  { files: ['src/core/database/seeds/**/*.ts'], rules: { 'no-console': 'off' } },
+
   // Tests: supertest/jest return loosely typed values.
   {
     files: ['**/*.spec.ts', 'test/**/*.ts'],
