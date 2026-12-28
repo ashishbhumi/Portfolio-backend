@@ -1,0 +1,20 @@
+# Only package files, configs and src/ are needed in the image.
+node_modules
+dist
+coverage
+test
+.data
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.git
+.github
+Dockerfile
+.dockerignore
+render.yaml
+README.md
+API.md
+TASKS.md
+scripts

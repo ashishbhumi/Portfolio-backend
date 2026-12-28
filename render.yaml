@@ -1,0 +1,69 @@
+# Render Blueprint for the API (not applied automatically).
+# The repo root is code/, so either copy this file to the repo root or point the
+# Blueprint at backend/render.yaml when creating it in the Render dashboard.
+# Secrets marked `sync: false` are entered once in the dashboard; nothing here is secret.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: singapore # closest Render region to India; pair with MongoDB Atlas in Mumbai (ap-south-1)
+    plan: starter
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '4000'
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://yourname.dev,https://www.yourname.dev
+      - key: SITE_URL
+        value: https://yourname.dev
+      - key: API_PUBLIC_URL
+        value: https://api.yourname.dev
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL
+        value: 7d
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: TURNSTILE_SECRET
+        sync: false
+      - key: CAL_WEBHOOK_SECRET
+        sync: false
+      - key: BLOB_BUCKET
+        sync: false
+      - key: BLOB_REGION
+        value: auto
+      - key: BLOB_ENDPOINT
+        sync: false
+      - key: BLOB_ACCESS_KEY
+        sync: false
+      - key: BLOB_SECRET_KEY
+        sync: false
+      - key: BLOB_PUBLIC_URL
+        sync: false
+      - key: SWAGGER_USER
+        sync: false
+      - key: SWAGGER_PASSWORD
+        sync: false
