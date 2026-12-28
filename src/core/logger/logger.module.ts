@@ -1,7 +1,7 @@
 import type { IncomingMessage } from 'node:http';
 
 import { Module } from '@nestjs/common';
-import { ConfigType } from '@nestjs/config';
+import type { ConfigType } from '@nestjs/config';
 import { LoggerModule as PinoLoggerModule } from 'nestjs-pino';
 
 import { appConfig } from '@/core/config';
