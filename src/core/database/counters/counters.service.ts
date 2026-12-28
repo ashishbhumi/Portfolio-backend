@@ -14,7 +14,11 @@ export class CountersService {
    */
   async next(key: string): Promise<number> {
     const doc = await this.counters
-      .findOneAndUpdate({ _id: key }, { $inc: { seq: 1 } }, { upsert: true, new: true })
+      .findOneAndUpdate(
+        { _id: key },
+        { $inc: { seq: 1 } },
+        { upsert: true, returnDocument: 'after' },
+      )
       .lean<Counter>()
       .exec();
     return doc.seq;

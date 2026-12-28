@@ -89,7 +89,7 @@ export abstract class BaseRepository<T> {
 
   updateById(id: string, update: UpdateQuery<T>): Promise<Lean<T> | null> {
     return this.model
-      .findByIdAndUpdate(id, update, { new: true, runValidators: true })
+      .findByIdAndUpdate(id, update, { returnDocument: 'after', runValidators: true })
       .lean<Lean<T>>()
       .exec();
   }

@@ -42,3 +42,15 @@ export type LabStatus = (typeof LAB_STATUSES)[number];
 
 export const BOOKING_STATUSES = ['scheduled', 'cancelled', 'rescheduled'] as const;
 export type BookingStatus = (typeof BOOKING_STATUSES)[number];
+
+export const FAQ_PAGES = ['home', 'services', 'process', 'start'] as const;
+export type FaqPage = (typeof FAQ_PAGES)[number];
+
+export const TECH_CATEGORIES = ['frontend', 'backend', 'mobile', 'ai', 'infra', 'tools'] as const;
+export type TechCategory = (typeof TECH_CATEGORIES)[number];
+
+export const SHIP_LOG_TAGS = ['project', 'release', 'writing', 'lab'] as const;
+export type ShipLogTag = (typeof SHIP_LOG_TAGS)[number];
+
+export const PLAN_PERIODS = ['project', 'month'] as const;
+export type PlanPeriod = (typeof PLAN_PERIODS)[number];

@@ -22,6 +22,15 @@ import { LeadsModule } from '@/modules/leads/leads.module';
 import { NotificationsModule } from '@/modules/notifications/notifications.module';
 import { SettingsModule } from '@/modules/settings/settings.module';
 import { UploadsModule } from '@/modules/uploads/uploads.module';
+import { TestimonialsModule } from '@/modules/testimonials/testimonials.module';
+import { FaqsModule } from '@/modules/faqs/faqs.module';
+import { TechnologiesModule } from '@/modules/technologies/technologies.module';
+import { ShipLogsModule } from '@/modules/ship-logs/ship-logs.module';
+import { ServicesModule } from '@/modules/services/services.module';
+import { PlansModule } from '@/modules/plans/plans.module';
+import { ProjectsModule } from '@/modules/projects/projects.module';
+import { PostsModule } from '@/modules/posts/posts.module';
+import { LabProjectsModule } from '@/modules/lab-projects/lab-projects.module';
 
 /**
  * Root module.
@@ -48,6 +57,15 @@ import { UploadsModule } from '@/modules/uploads/uploads.module';
     NotificationsModule,
     SettingsModule,
     UploadsModule,
+    TestimonialsModule,
+    FaqsModule,
+    TechnologiesModule,
+    ShipLogsModule,
+    ServicesModule,
+    PlansModule,
+    ProjectsModule,
+    PostsModule,
+    LabProjectsModule,
   ],
   providers: [
     // Guards run in this order: rate limit (cheap) → authentication → roles.

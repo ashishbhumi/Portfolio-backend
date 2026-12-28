@@ -30,6 +30,9 @@ export async function createTestApp(options: TestAppOptions = {}): Promise<NestE
   });
   setupApp(app);
   await app.init();
+  // Wait for index builds, so unique constraints hold from the first request.
+  const connection = app.get<Connection>(getConnectionToken());
+  await Promise.all(Object.values(connection.models).map((m) => m.init()));
   return app;
 }
 

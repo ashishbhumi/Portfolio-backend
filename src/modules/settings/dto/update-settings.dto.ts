@@ -20,9 +20,8 @@ import {
   type AvailabilityStatus,
   type BudgetTier,
 } from '@/common/constants/enums';
+import { URL_OPTS } from '@/common/content/content.dto';
 import { Trim, TrimToNull } from '@/common/decorators/transform.decorators';
-
-const URL_OPTS = { require_protocol: true, protocols: ['http', 'https'] };
 
 class AvailabilityDto {
   @ApiPropertyOptional({ enum: AVAILABILITY_STATUSES })

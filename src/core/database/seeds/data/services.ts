@@ -1,0 +1,183 @@
+const rupees = (n: number) => n * 100; // → paise
+
+/** From services.html. Prices: INR in paise, USD whole dollars (design annex). */
+export const SERVICES = [
+  {
+    slug: 'websites',
+    title: 'Websites',
+    tagline: 'Websites that bring in leads.',
+    summary:
+      'Fast, clear marketing sites that turn visitors into enquiries. Built on a CMS your team can edit without calling me.',
+    timeline: '2–4 weeks',
+    fromPriceInr: rupees(40_000),
+    fromPriceUsd: 1500,
+    includes: [
+      'Page structure and copy guidance',
+      'Custom design, no templates',
+      'CMS your team can edit',
+      'SEO, analytics and speed set up',
+      'Form and WhatsApp leads to your inbox',
+    ],
+    typicalProjects: [
+      'Company or studio website',
+      'Product or launch landing page',
+      'Clinic, school or restaurant site',
+      'Rebuild of a slow WordPress site',
+    ],
+    deliverables: [
+      'Figma design for every page',
+      'Next.js site hosted on Vercel',
+      'CMS with roles for your team',
+      'Analytics and Search Console',
+      'Handover video and docs',
+    ],
+  },
+  {
+    slug: 'saas',
+    title: 'SaaS & web apps',
+    tagline: 'Web apps, built to scale.',
+    summary:
+      'MVPs, dashboards and internal tools. I handle product thinking, design, code and cloud, so you can focus on customers.',
+    timeline: '6–12 weeks',
+    fromPriceInr: rupees(2_00_000),
+    fromPriceUsd: 6000,
+    includes: [
+      'Scope cut to one core workflow',
+      'Login, roles and team accounts',
+      'Payments with Razorpay or Stripe',
+      'Admin panel and dashboards',
+      'Deploy, monitoring and backups',
+    ],
+    typicalProjects: [
+      'SaaS MVP for a new idea',
+      'Customer portal or booking system',
+      'Internal tool that replaces spreadsheets',
+      'v2 rebuild of an existing app',
+    ],
+    deliverables: [
+      'Clickable Figma prototype',
+      'Web app on Next.js and Node',
+      'MongoDB with daily backups',
+      'Staging and production setup',
+      'Technical docs and handover',
+    ],
+  },
+  {
+    slug: 'mobile',
+    title: 'Mobile apps',
+    tagline: 'Apps for Android and iOS.',
+    summary:
+      'One codebase, two stores. Apps that feel native, with offline mode, push notifications and UPI payments.',
+    timeline: '8–14 weeks',
+    fromPriceInr: rupees(2_50_000),
+    fromPriceUsd: 8000,
+    includes: [
+      'One React Native codebase',
+      'Push notifications and deep links',
+      'Offline mode that syncs later',
+      'UPI and in-app payments',
+      'Play Store and App Store launch',
+    ],
+    typicalProjects: [
+      'Consumer app MVP',
+      'Companion app for a SaaS',
+      'Field team or delivery app',
+      'Booking or ordering app',
+    ],
+    deliverables: [
+      'App screens in Figma',
+      'Android and iOS builds',
+      'Backend API and admin panel',
+      'Store listings and screenshots',
+      'Crash reports and analytics',
+    ],
+  },
+  {
+    slug: 'ai',
+    title: 'AI solutions',
+    tagline: 'AI that works in production.',
+    summary:
+      'Assistants, smart search and automation that use your own data, with guardrails and running costs you can predict.',
+    timeline: '3–8 weeks',
+    fromPriceInr: rupees(75_000),
+    fromPriceUsd: 2500,
+    includes: [
+      'Use-case workshop and feasibility check',
+      'Assistants that answer from your data',
+      'WhatsApp and email automation',
+      'Quality tests before launch',
+      'Cost and quality monitoring',
+    ],
+    typicalProjects: [
+      'Support chatbot trained on your docs',
+      'Search across PDFs and records',
+      'Lead qualification on WhatsApp',
+      'Report and document generation',
+    ],
+    deliverables: [
+      'AI feature live in your product',
+      'Prompt and evaluation suite',
+      'Admin to review answers',
+      'Usage and cost dashboard',
+      'Plain-English docs',
+    ],
+  },
+];
+
+/** From process.html (and the design annex prices). */
+export const PLANS = [
+  {
+    slug: 'mvp-sprint',
+    name: 'MVP Sprint',
+    tagline: 'For founders validating an idea',
+    priceInr: rupees(2_50_000),
+    priceUsd: 8000,
+    period: 'project',
+    pricePrefix: 'from',
+    priceNote: 'fixed · 4–8 weeks',
+    features: [
+      'Scoped to one core workflow',
+      'Design, build and deploy',
+      'Launch-ready in 8 weeks or less',
+      'Admin panel and analytics',
+    ],
+    highlighted: false,
+    ctaLabel: 'Plan my MVP',
+  },
+  {
+    slug: 'fixed-scope',
+    name: 'Fixed-scope Project',
+    tagline: 'For websites, apps and feature builds',
+    priceInr: rupees(50_000),
+    priceUsd: 1500,
+    period: 'project',
+    pricePrefix: 'from',
+    priceNote: 'quoted after a 30-min call',
+    features: [
+      'Written scope and fixed price',
+      'Milestone payments: 40 / 40 / 20',
+      'Friday demos and staging link',
+      '30 days of fixes after launch',
+    ],
+    highlighted: true,
+    ctaLabel: 'Start a project',
+  },
+  {
+    slug: 'retainer',
+    name: 'Monthly Retainer',
+    tagline: 'For teams that need ongoing help',
+    priceInr: rupees(60_000),
+    priceUsd: 2000,
+    period: 'month',
+    pricePrefix: 'from',
+    priceNote: 'per month',
+    features: [
+      'Reserved days every month',
+      'Same-day response',
+      'Roadmap and technical advice',
+      'Pause or cancel with 30 days’ notice',
+    ],
+    highlighted: false,
+    ctaLabel: 'Discuss a retainer',
+  },
+] as const;

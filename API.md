@@ -315,6 +315,13 @@ interface ProjectDetail extends Project { testimonial: Testimonial | null; next:
 | PATCH | `/admin/projects/reorder` | admin | `{ ids: string[] }` sets order to each id's index. → `Project[]` sorted. |
 | DELETE | `/admin/projects/:id` | admin | `null` |
 
+- **Content admin bodies.**
+  - Text fields are trimmed. Sending `""` for a nullable field stores `null`.
+  - Nested objects (`sections`, `seo`) merge field by field on PATCH. Arrays are replaced whole.
+- URL fields must be `http(s)://`; `localhost` is allowed for dev uploads.
+- `slug` must match `^[a-z0-9]+(-[a-z0-9]+)*$`. Projects, posts and lab projects default it from the title or name.
+- **Seed:** `npm run seed` loads this content from the design files.
+
 ---
 
 ## Services and plans (Feature 9)
@@ -322,13 +329,13 @@ interface ProjectDetail extends Project { testimonial: Testimonial | null; next:
 ```ts
 interface Service {
   id: string; slug: string /* "websites" | "saas" | "mobile" | "ai" */; title: string; tagline: string; summary: string;
-  includes: string[]; deliverables: string[]; timeline: string /* "3–6 weeks" */;
+  includes: string[] /* "What you get" */; deliverables: string[]; typicalProjects: string[] /* Δ added */; timeline: string /* "3–6 weeks" */;
   fromPriceInr: number /* paise */; fromPriceUsd: number;
   order: number; published: boolean; createdAt: string; updatedAt: string;
 }
 interface Plan {
   id: string; slug: string; name: string; tagline: string;
-  priceInr: number /* paise */; priceUsd: number; period: 'project' | 'month'; pricePrefix: string /* "from" */;
+  priceInr: number /* paise */; priceUsd: number; period: 'project' | 'month'; pricePrefix: string /* "from" */; priceNote: string /* Δ added, e.g. "fixed · 4–8 weeks" */;
   features: string[]; highlighted: boolean; ctaLabel: string;
   order: number; published: boolean; createdAt: string; updatedAt: string;
 }

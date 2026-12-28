@@ -119,7 +119,7 @@ export class LeadsRepository extends BaseRepository<Lead> {
       .findOneAndUpdate(
         { _id: id, status: { $ne: status } },
         { $set: { status }, $push: { statusHistory: entry } },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .lean<Lean<Lead>>()
       .exec();
@@ -138,7 +138,7 @@ export class LeadsRepository extends BaseRepository<Lead> {
             },
           },
         },
-        { new: true },
+        { returnDocument: 'after' },
       )
       .lean<Lean<Lead>>()
       .exec();

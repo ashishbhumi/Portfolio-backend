@@ -24,7 +24,7 @@ async function main(): Promise<void> {
   const app = await NestFactory.createApplicationContext(AppModule, { logger: ['warn', 'error'] });
   try {
     if (task === 'owner') await seedOwner(app, process.argv.includes('--reset-password'));
-    if (task === 'content') await seedContent(app);
+    if (task === 'content') await seedContent(app, process.argv.includes('--reset'));
     if (task === 'demo-leads') await seedDemoLeads(app);
   } finally {
     await app.close();

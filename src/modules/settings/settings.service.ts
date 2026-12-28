@@ -56,7 +56,7 @@ export class SettingsService {
       .findOneAndUpdate(
         { _id: SETTINGS_ID },
         { $setOnInsert: { _id: SETTINGS_ID, ...DEFAULT_SETTINGS } },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       )
       .lean<Settings>()
       .exec();
