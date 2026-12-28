@@ -3,6 +3,10 @@
   "rootDir": "..",
   "testRegex": "test/.*\\.e2e-spec\\.ts$",
   "transform": { "^.+\\.(t|j)s$": "ts-jest" },
-  "moduleNameMapper": { "^@/(.*)$": "<rootDir>/src/$1" },
-  "testEnvironment": "node"
+  "moduleNameMapper": { "^@/(.*)$": "<rootDir>/src/$1", "^@test/(.*)$": "<rootDir>/test/$1" },
+  "testEnvironment": "node",
+  "globalSetup": "<rootDir>/test/utils/global-setup.cjs",
+  "globalTeardown": "<rootDir>/test/utils/global-teardown.cjs",
+  "setupFiles": ["<rootDir>/test/utils/test-env.cjs"],
+  "testTimeout": 30000
 }
