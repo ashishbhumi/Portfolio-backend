@@ -16,9 +16,12 @@ import { EventsModule } from '@/core/events/events.module';
 import { HealthModule } from '@/core/health/health.module';
 import { LoggerModule } from '@/core/logger/logger.module';
 import { MailModule } from '@/core/mail/mail.module';
+import { StorageModule } from '@/core/storage/storage.module';
 import { AuthModule } from '@/modules/auth/auth.module';
 import { LeadsModule } from '@/modules/leads/leads.module';
 import { NotificationsModule } from '@/modules/notifications/notifications.module';
+import { SettingsModule } from '@/modules/settings/settings.module';
+import { UploadsModule } from '@/modules/uploads/uploads.module';
 
 /**
  * Root module.
@@ -35,6 +38,7 @@ import { NotificationsModule } from '@/modules/notifications/notifications.modul
     CountersModule,
     EventsModule,
     MailModule,
+    StorageModule,
     HealthModule,
     // Default rate limit for every route: 100 requests / minute / IP. Routes tighten it with @Throttle.
     ThrottlerModule.forRoot({ throttlers: [{ name: 'default', ttl: 60_000, limit: 100 }] }),
@@ -42,6 +46,8 @@ import { NotificationsModule } from '@/modules/notifications/notifications.modul
     AuthModule,
     LeadsModule,
     NotificationsModule,
+    SettingsModule,
+    UploadsModule,
   ],
   providers: [
     // Guards run in this order: rate limit (cheap) → authentication → roles.

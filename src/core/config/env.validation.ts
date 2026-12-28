@@ -42,6 +42,7 @@ export const envValidationSchema = Joi.object({
 
   CAL_WEBHOOK_SECRET: Joi.string().optional().allow(''),
 
+  UPLOADS_DIR: Joi.string().optional().allow(''),
   BLOB_BUCKET: Joi.string().optional().allow(''),
   BLOB_REGION: Joi.string().optional().allow(''),
   BLOB_ENDPOINT: Joi.string().optional().allow(''),

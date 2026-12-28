@@ -270,6 +270,13 @@ interface Settings {
 - Next, `PUT` the raw file to `uploadUrl` with exactly the returned `headers`, then save `publicUrl`.
 - **Dev:** with no `BLOB_*` env, files go to `PUT /uploads/local/:token`. The token is HMAC-signed and lasts 5 minutes. Files are stored in `backend/.data/uploads` and served at `/static/...`.
 - **Production:** an S3-compatible presigned URL. No auth header is needed on the PUT.
+- `size` over 10 MB returns 400 `VALIDATION_ERROR` with `fields.size`.
+- The S3 URL signs `Content-Length`, so the PUT body must be exactly `size` bytes (browsers set it automatically).
+- **Local PUT** (`PUT /uploads/local/:token`, public, the token is the auth) → `200 { key, publicUrl, size }`. Errors:
+  - 403 `INVALID_SIGNATURE`: the token is bad or expired
+  - 415 `UNSUPPORTED_FILE`: the Content-Type doesn't match, or the file's bytes aren't really that type
+  - 413 `PAYLOAD_TOO_LARGE`: the file is bigger than the declared `size`
+- The key is `<folder>/<ULID>-<slug of file name>.<ext from mimeType>`.
 
 ---
 

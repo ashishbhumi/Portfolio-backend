@@ -3,6 +3,8 @@ import { registerAs } from '@nestjs/config';
 export const integrationsConfig = registerAs('integrations', () => ({
   turnstileSecret: process.env.TURNSTILE_SECRET ?? '',
   calWebhookSecret: process.env.CAL_WEBHOOK_SECRET ?? '',
+  /** Local upload folder (dev, when BLOB_* is not set). */
+  uploadsDir: process.env.UPLOADS_DIR ?? '.data/uploads',
   blob: {
     bucket: process.env.BLOB_BUCKET ?? '',
     region: process.env.BLOB_REGION ?? 'ap-south-1',

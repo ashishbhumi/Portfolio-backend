@@ -5,6 +5,8 @@ import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 
+import { LocalStorageProvider, STATIC_PREFIX } from '@/core/storage/local-storage.provider';
+import { STORAGE_PROVIDER, type StorageProvider } from '@/core/storage/storage.types';
 import { requestIdMiddleware } from '@/common/middlewares/request-id.middleware';
 import { createValidationPipe } from '@/common/pipes/validation.pipe';
 
@@ -43,6 +45,18 @@ export function setupApp(app: NestExpressApplication): NestExpressApplication {
     exposedHeaders: ['X-Request-Id'],
     maxAge: 600,
   });
+
+  // Dev uploads (no BLOB_*): serve stored files at /static/<key>.
+  const storage = app.get<StorageProvider>(STORAGE_PROVIDER);
+  if (storage instanceof LocalStorageProvider) {
+    app.useStaticAssets(storage.root, {
+      prefix: `${STATIC_PREFIX}/`,
+      index: false,
+      dotfiles: 'deny',
+      maxAge: '7d',
+      fallthrough: true,
+    });
+  }
 
   // 3. Routing: /api/v1/...
   app.setGlobalPrefix(prefix);

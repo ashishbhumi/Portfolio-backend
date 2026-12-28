@@ -18,4 +18,9 @@ Object.assign(process.env, {
   RESEND_API_KEY: '',
   SITE_URL: 'http://localhost:5173',
   API_PUBLIC_URL: 'http://localhost:4000',
+  UPLOADS_DIR: require('node:path').join(
+    require('node:os').tmpdir(),
+    `portfolio-test-uploads-${randomBytes(4).toString('hex')}`,
+  ),
+  BLOB_BUCKET: '',
 });
