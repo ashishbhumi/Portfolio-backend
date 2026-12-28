@@ -3,7 +3,7 @@
 Base URL: `http://localhost:4000/api/v1` (production: `https://api.yourname.dev/api/v1`).
 Swagger (dev only): `http://localhost:4000/docs`.
 
-This is the source of truth for the frontend. Anything that differs from the original plan in `../TASKS.md` is marked **Δ**.
+This is the source of truth for the frontend. Anything that differs from the original plan in [`ROADMAP.md`](ROADMAP.md) is marked **Δ**.
 
 ---
 

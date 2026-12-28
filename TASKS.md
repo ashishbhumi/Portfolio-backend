@@ -1,6 +1,6 @@
 # Backend tasks (NestJS)
 
-These tasks are grouped **by feature**, in the same order as the master plan in [../TASKS.md](../TASKS.md). Task `BE-3.4` goes with `FE-3.4` in [../frontend/TASKS.md](../frontend/TASKS.md).
+These tasks are grouped **by feature**, in the same order as the master plan in [ROADMAP.md](ROADMAP.md). Task `BE-3.4` goes with `FE-3.4` in [frontend TASKS.md](https://github.com/ashishbhumi/Ashish-portfolio-fe/blob/main/TASKS.md).
 
 Every task has the same parts:
 
@@ -624,7 +624,7 @@ These are the scalable parts. Every later module reuses them.
 ### ☐ BE-15.3 · Deploy 🟡
 
 1. Create a MongoDB Atlas cluster in the Mumbai region (ap-south-1).
-2. Create a Render or Railway service with root directory `backend/`.
+2. Create a Render or Railway service from this repo (root directory is the repo root).
 3. Add the env vars.
 
 ### ☐ BE-15.4 · Domain + owner 🟢 — point `api.yourname.dev` at the service, run `seed:owner` and `seed`
